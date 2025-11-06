@@ -1,0 +1,88 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Copy data1",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "CTWH",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "q6wssm7vjoveno556q4vmppsfa-474rayzchghujjsbpzxrowgpem.datawarehouse.fabric.microsoft.com",
+                    "artifactId": "fc6a9883-e5a0-4b96-9307-bcf434c64e8b",
+                    "workspaceId": "6310f9e7-3922-448f-a641-7e6f1758cf23"
+                  },
+                  "externalReferences": {
+                    "connection": "584cb5cf-146b-41db-82bf-5ed5025df996"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "table1"
+              }
+            }
+          },
+          "sink": {
+            "type": "DataWarehouseSink",
+            "allowCopyCommand": true,
+            "copyCommandSettings": {},
+            "tableOption": "autoCreate",
+            "datasetSettings": {
+              "annotations": [],
+              "connectionSettings": {
+                "name": "CTWH",
+                "properties": {
+                  "annotations": [],
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "q6wssm7vjoveno556q4vmppsfa-474rayzchghujjsbpzxrowgpem.datawarehouse.fabric.microsoft.com",
+                    "artifactId": "fc6a9883-e5a0-4b96-9307-bcf434c64e8b",
+                    "workspaceId": "6310f9e7-3922-448f-a641-7e6f1758cf23"
+                  },
+                  "externalReferences": {
+                    "connection": "584cb5cf-146b-41db-82bf-5ed5025df996"
+                  }
+                }
+              },
+              "type": "DataWarehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "copytable"
+              }
+            }
+          },
+          "enableStaging": true,
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}
